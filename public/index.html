@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>时空档案 - 同一时间轴上的历史</title>
+    <!-- Google Fonts 引入: 包含无衬线体、宋体和展示用无衬线体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Helvetica+Neue:wght@400;700&family=Inter+Tight:wght@800&family=Noto+Serif+SC:wght@400;700&family=Playfair+Display:ital,wght@0,800;1,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="bg-year" class="bg-year">TIME</div>
+
+    <!-- 左右寻路器 (纪元跃迁) -->
+    <button id="btn-prev" class="jump-btn left-btn">
+        <span class="jump-arrow">←</span>
+        <span class="jump-text">上个纪元</span>
+    </button>
+    <button id="btn-next" class="jump-btn right-btn">
+        <span class="jump-text">下个纪元</span>
+        <span class="jump-arrow">→</span>
+    </button>
+
+    <main class="app-container">
+        <!-- 上半部：双轨剧场区 -->
+        <section id="theater-section" class="theater-section idle">
+            <!-- 剧场中轴与标题词 -->
+            <div class="theater-center-anchor">
+                <div class="theater-year-wrapper">
+                    <h1 id="active-year" class="year-anchor">TIME</h1>
+                </div>
+                <div id="conflict-theme" class="conflict-theme">滑动或捏合时间轨穿越文明裂隙</div>
+            </div>
+            
+            <!-- 左右双排版容器 -->
+            <div class="split-container">
+                <!-- 🐉 中国频道 -->
+                <div class="panel china-panel">
+                    <div class="panel-header">
+                        <span class="channel-dot"></span>
+                        <span class="channel-title">东方档案</span>
+                    </div>
+                    <div class="event-content">
+                        <h2 id="china-title" class="event-title">...</h2>
+                        <p id="china-bg" class="event-desc">...</p>
+                    </div>
+                </div>
+
+                <!-- 🌍 世界频道 -->
+                <div class="panel world-panel">
+                    <div class="panel-header">
+                        <span class="channel-dot"></span>
+                        <span class="channel-title">西方档案</span>
+                    </div>
+                    <div class="event-content">
+                        <h2 id="world-title" class="event-title">...</h2>
+                        <p id="world-bg" class="event-desc">...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 底部深层洞察区 -->
+            <div class="bottom-insights fade-out" id="bottom-insights">
+                <div class="observation-box">
+                    <div class="obs-label">⚡ 破壁观察</div>
+                    <p id="observation-text">...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 下半部：时间滑轨区 -->
+        <section id="timeline-section" class="timeline-section">
+            <div class="timeline-vignette"></div>
+            <div class="center-crosshair"></div>
+            <div id="timeline-track" class="timeline-track">
+                <!-- JS 会在此处动态渲染刻度与锚点 -->
+            </div>
+        </section>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
